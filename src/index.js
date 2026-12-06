@@ -30,8 +30,41 @@ function parse(data) {
   return processor.processData(data);
 }
 
-const pactum = {
+function spec(name, data, opts) {
+  return new Spec(name, data, opts);
+}
 
+function flow(name) {
+  if (typeof name !== 'string' || !name) throw `Invalid flow name`;
+  const spec = new Spec();
+  spec.flow = name;
+  return spec;
+}
+
+function fuzz() {
+  return new Fuzz();
+}
+
+function e2e(name) {
+  return new E2E(name);
+}
+
+function sleep(ms) {
+  return helper.sleep(ms);
+}
+
+function clone(value) {
+  return utils.clone(value);
+}
+
+const constants = {
+  override: '@OVERRIDES@',
+  template: '@DATA:TEMPLATE@',
+};
+
+// keep this a literal of plain identifiers so that Node can detect
+// the named exports for `import { spec } from 'pactum'`
+module.exports = {
   mock,
   request,
   response,
@@ -43,40 +76,12 @@ const pactum = {
   reporter,
   events,
   utils,
-
-  spec(name, data, opts) {
-    return new Spec(name, data, opts);
-  },
-
-  flow(name) {
-    if (typeof name !== 'string' || !name) throw `Invalid flow name`;
-    const spec = new Spec();
-    spec.flow = name;
-    return spec;
-  },
-
-  fuzz() {
-    return new Fuzz();
-  },
-
-  e2e(name) {
-    return new E2E(name);
-  },
-
-  sleep(ms) {
-    return helper.sleep(ms);
-  },
-
-  clone(value) {
-    return utils.clone(value);
-  },
-
+  spec,
+  flow,
+  fuzz,
+  e2e,
+  sleep,
+  clone,
   parse,
-
-  constants: {
-    override: '@OVERRIDES@',
-    template: '@DATA:TEMPLATE@',
-  }
+  constants
 };
-
-module.exports = pactum;

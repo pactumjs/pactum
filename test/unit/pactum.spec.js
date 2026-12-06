@@ -36,5 +36,18 @@ describe('pactum', () => {
     expect(getFunctionKey('function-key'), '$S{function-key}');
   });
 
+  it('exposes named exports to ES module imports', async () => {
+    const esm = await import('../../src/index.js');
+    const names = [
+      'spec', 'flow', 'fuzz', 'e2e', 'sleep', 'clone', 'parse',
+      'expect', 'events', 'handler', 'mock', 'reporter', 'request',
+      'response', 'settings', 'stash', 'state', 'utils'
+    ];
+    for (const name of names) {
+      expect(esm[name], name).equals(pactum[name]);
+    }
+    expect(esm.default).equals(pactum);
+  });
+
 
 });
